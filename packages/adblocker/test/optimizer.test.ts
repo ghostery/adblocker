@@ -51,4 +51,12 @@ describe('#optimizeNetwork', () => {
       ).map((filter) => filter.toString()),
     ).to.have.lengthOf(1);
   });
+
+  it('does not fuse generic $removeparam filters', () => {
+    expect(
+      optimizeNetwork(f(['$removeparam=fbclid', '$removeparam=gclid', '$removeparam=irclickid']))
+        .map((filter) => filter.removeparam)
+        .sort(),
+    ).to.eql(['fbclid', 'gclid', 'irclickid']);
+  });
 });
