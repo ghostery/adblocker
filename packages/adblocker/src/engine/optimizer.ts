@@ -175,6 +175,7 @@ const OPTIMIZATIONS: IOptimization[] = [
       !filter.isHostnameAnchor() &&
       !filter.isRedirect() &&
       !filter.isCSP() &&
+      !filter.isRemoveParam() &&
       !filter.isCaseSensitive,
   },
 ];
