@@ -719,6 +719,45 @@ export function replaceOptionValueToRegexp(value: string): HTMLModifier | null {
 
 const MATCH_ALL = new RegExp('');
 
+/**
+ * Names of network filter options (uBO's, and the ones this engine knows),
+ * used to tell the `$` starting a filter's options from a `$` in an option's
+ * value.
+ */
+const NETWORK_OPTION_NAMES = (
+  '1p first-party strict1p strict-first-party 3p third-party strict3p strict-third-party ' +
+  'all badfilter cname content csp css stylesheet denyallow doc document ehide elemhide ' +
+  'empty frame subdocument from domain font genericblock ghide generichide image ' +
+  'important inline-font inline-script ipaddress match-case media method mp4 _ object ' +
+  'object-subrequest other permissions ping beacon popunder popup reason redirect rewrite ' +
+  'redirect-rule removeparam queryprune replace requestheader responseheader header ' +
+  'script shide specifichide to top urlskip uritransform xhr xmlhttprequest webrtc ' +
+  'websocket'
+).split(' ');
+const NETWORK_OPTION_NAME = new RegExp(`^~?(?:${NETWORK_OPTION_NAMES.join('|')})\\b`);
+
+/**
+ * Where a network filter's options start, found as uBO does
+ * (`indexOfNetAnchor`): from the last `$` back, the first one followed by an
+ * option's name. An option's value can hold a `$` of its own, such as the end
+ * of a regexp in `ipaddress=/^…$/` or `header=etag:/^W\/"…"$/`, which taken
+ * as the anchor would leave the whole line to be read as the pattern. With no
+ * `$` followed by an option's name, it's the last unescaped `$`.
+ */
+function findOptionsIndex(line: string): number {
+  const last = findLastIndexOfUnescapedCharacter(line, '$');
+  for (
+    let index = last;
+    index !== -1;
+    index = findLastIndexOfUnescapedCharacter(line.slice(0, index), '$')
+  ) {
+    if (NETWORK_OPTION_NAME.test(line.slice(index + 1))) {
+      return index;
+    }
+  }
+  return last;
+}
+
 export default class NetworkFilter implements IFilter {
   public static parse(line: string, debug: boolean = false): NetworkFilter | null {
     // Represent options as a bitmask
@@ -754,7 +793,7 @@ export default class NetworkFilter implements IFilter {
     // |     |
     // |     optionsIndex
     // filterIndexStart
-    const optionsIndex: number = findLastIndexOfUnescapedCharacter(line, '$');
+    const optionsIndex: number = findOptionsIndex(line);
     if (optionsIndex !== -1 && line.charCodeAt(optionsIndex + 1) !== 47 /* '/' */) {
       // Parse options and set flags
       filterIndexEnd = optionsIndex;
