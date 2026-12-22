@@ -538,6 +538,41 @@ describe('Network filters', () => {
         });
       });
     }
+
+    context('with a $ in an option value', () => {
+      // From uBlock filters and uBlock filters – Privacy (#5878): the `$`
+      // ending a regexp in an option's value isn't where the options start.
+      for (const filter of [
+        String.raw`/^https:\/\/[0-9a-z]{6,12}\.(?:com|de|in)(?:\/[a-z]{2,10}){1,3}(?:\?id=\d+)?$/$script,xhr,3p,match-case,from=~edu|~gov,to=com|de|in,ipaddress=/^64\.120\.116\.15[34]$/`,
+        String.raw`/^https:\/\/[0-9a-z]{7,25}\.com\/(?:assets|build)?\/?[0-9_a-z]{6,16}$/$script,3p,match-case,header=etag:/^W\/"[0-9a-f]{64}"$/`,
+      ]) {
+        it(`reads the options of ${filter}`, () => {
+          // Unsupported options (ipaddress, header) reject the filter, as
+          // they do anywhere else.
+          network(filter, null);
+        });
+      }
+
+      it('||example.com/app.js$script,replace=/(foo)bar/$1/', () => {
+        network(String.raw`||example.com/app.js$script,replace=/(foo)bar/$1/`, {
+          hostname: 'example.com',
+          filter: '/app.js',
+          fromScript: true,
+          fromImage: false,
+        });
+      });
+
+      it('||example.com/a\\$b$image', () => {
+        network(String.raw`||example.com/a\$b$image`, {
+          fromImage: true,
+          fromScript: false,
+        });
+      });
+
+      it('/foo$/', () => {
+        network('/foo$/', { isFullRegex: true, fromScript: true, fromImage: true });
+      });
+    });
   });
 
   describe('options', () => {
