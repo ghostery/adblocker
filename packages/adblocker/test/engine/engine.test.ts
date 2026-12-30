@@ -8,6 +8,7 @@
 
 import { expect } from 'chai';
 import 'mocha';
+import * as vm from 'node:vm';
 
 import { getDomain } from 'tldts-experimental';
 
@@ -936,8 +937,35 @@ $csp=baz,domain=bar.com
             url: 'https://foo.com',
           }).scripts[0],
         ).to.equal(
-          `if (typeof scriptletGlobals === 'undefined') { var scriptletGlobals = {}; };if (typeof safeSelf === 'function') { if (scriptletGlobals.safeSelf) { safeSelf.safe = scriptletGlobals.safeSelf; } else { scriptletGlobals.safeSelf = safeSelf(); } };(function script() {})(...[\`arg1\`,\`{{2}}\`,\`{{3}}\`,\`{{4}}\`,\`{{5}}\`,\`{{6}}\`,\`{{7}}\`,\`{{8}}\`,\`{{9}}\`,\`{{10}}\`].filter((a,i) => a !== '{{'+(i+1)+'}}').map((a) => decodeURIComponent(a)))`,
+          `if (typeof scriptletGlobals === 'undefined') { var scriptletGlobals = {}; };if (typeof safeSelf === 'function') { if (scriptletGlobals.safeSelf) { safeSelf.safe = scriptletGlobals.safeSelf; } else { scriptletGlobals.safeSelf = safeSelf(); } };(function script() {})(...[\`arg1\`,\`{{2}}\`,\`{{3}}\`,\`{{4}}\`,\`{{5}}\`,\`{{6}}\`,\`{{7}}\`,\`{{8}}\`,\`{{9}}\`,\`{{10}}\`].filter((a,i) => a !== '{{'+(i+1)+'}}').map((a) => a.replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch { return m; } })))`,
         );
+      });
+
+      it('passes literal percent signs in scriptlet arguments without throwing URIError', () => {
+        const engine = Engine.parse(
+          ['foo.com##+js(record.js, 100%, 50% off, %C3, hello%20world, 50% off%21)'].join('\n'),
+        );
+        engine.resources = new Resources({
+          scriptlets: [
+            {
+              name: 'record.js',
+              aliases: [],
+              body: 'function record(...args) { result = args; }',
+              dependencies: [],
+              executionWorld: 'MAIN',
+              requiresTrust: false,
+            },
+          ],
+        });
+        const { scripts } = engine.getCosmeticsFilters({
+          domain: 'foo.com',
+          hostname: 'foo.com',
+          url: 'https://foo.com',
+        });
+        expect(scripts).to.have.lengthOf(1);
+        const context = vm.createContext({ result: null as string[] | null });
+        vm.runInContext(scripts[0], context);
+        expect(context.result).to.eql(['100%', '50% off', '%C3', 'hello world', '50% off!']);
       });
 
       it('script missing', () => {
