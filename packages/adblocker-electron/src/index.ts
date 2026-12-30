@@ -219,13 +219,37 @@ export class ElectronBlocker extends FiltersEngine {
       return;
     }
 
-    if (styles.length > 0) {
-      event.sender.insertCSS(styles, { cssOrigin: 'user' });
+    const frame = event.senderFrame;
+    if (frame !== undefined) {
+      if (frame === null || frame.isDestroyed() || frame.detached) {
+        return;
+      }
+      if (hostname !== '' && frame.url !== '') {
+        const currentHostname = parse(frame.url).hostname || '';
+        if (currentHostname !== '' && currentHostname !== hostname) {
+          return;
+        }
+      }
     }
 
+    if (styles.length > 0 && (!frame || frame.parent === null) && !event.sender.isDestroyed()) {
+      void event.sender.insertCSS(styles, { cssOrigin: 'user' }).catch((e) => {
+        console.error('@ghostery/adblocker insertCSS failed', e);
+      });
+    }
+
+    const target: { executeJavaScript(code: string, userGesture?: boolean): Promise<unknown> } =
+      frame ?? event.sender;
+
     for (const script of scripts) {
+      const guardedScript =
+        hostname !== ''
+          ? `if (typeof location === 'undefined' || location.hostname === ${JSON.stringify(hostname)}) { ${script} }`
+          : script;
       try {
-        event.sender.executeJavaScript(script, true);
+        void Promise.resolve(target.executeJavaScript(guardedScript, true)).catch((e) => {
+          console.error('@ghostery/adblocker scriptlet crashed', e);
+        });
       } catch (e) {
         console.error('@ghostery/adblocker scriptlet crashed', e);
       }
