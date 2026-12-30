@@ -26,6 +26,14 @@ updates:
         dependency-type: "development"
         patterns:
           - "*"
+    ignore:
+      # These majors need code changes, and one of them fails its whole group
+      - dependency-name: "typescript"
+        versions: ["7.x"]
+      - dependency-name: "puppeteer"
+        versions: ["26.x"]
+      - dependency-name: "fast-check"
+        versions: ["5.x"]
     open-pull-requests-limit: 99
     labels:
       - "PR: Dependencies :nut_and_bolt:"
