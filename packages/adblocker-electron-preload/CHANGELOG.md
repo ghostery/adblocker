@@ -1,3 +1,16 @@
+# v2.20.5 (Wed Dec 30 2026)
+
+#### :nut_and_bolt: Dependencies
+
+- Build(deps): Bump electron from 44.5.1 to 44.9.1 [#5864](https://github.com/ghostery/adblocker/pull/5864) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps-dev): Bump @types/chrome [#5857](https://github.com/ghostery/adblocker/pull/5857) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### Authors: 1
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+
+---
+
 # v2.19.0 (Fri Oct 09 2026)
 
 #### :nut_and_bolt: Dependencies

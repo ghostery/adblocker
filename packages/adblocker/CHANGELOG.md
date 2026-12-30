@@ -1,3 +1,22 @@
+# v2.20.5 (Wed Dec 30 2026)
+
+#### :bug: Bug Fix
+
+- fix(removeparam): match exact parameter names and keep the rest of the URL [#5892](https://github.com/ghostery/adblocker/pull/5892) ([@smalluban](https://github.com/smalluban))
+
+#### :house: Internal
+
+- Revert "Update local assets" [#5890](https://github.com/ghostery/adblocker/pull/5890) ([@smalluban](https://github.com/smalluban))
+- Update local assets [#5819](https://github.com/ghostery/adblocker/pull/5819) (ghostery-adblocker-bot@users.noreply.github.com [@ghostery-adblocker-bot[bot]](https://github.com/ghostery-adblocker-bot[bot]))
+
+#### Authors: 3
+
+- [@ghostery-adblocker-bot[bot]](https://github.com/ghostery-adblocker-bot[bot])
+- Dominik Lubański ([@smalluban](https://github.com/smalluban))
+- Ghostery Adblocker Bot (ghostery-adblocker-bot@users.noreply.github.com)
+
+---
+
 # v2.20.2 (Wed Oct 28 2026)
 
 #### :bug: Bug Fix

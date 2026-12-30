@@ -1,3 +1,41 @@
+# v2.20.5 (Wed Dec 30 2026)
+
+#### :bug: Bug Fix
+
+- `@ghostery/adblocker`
+  - fix(removeparam): match exact parameter names and keep the rest of the URL [#5892](https://github.com/ghostery/adblocker/pull/5892) ([@smalluban](https://github.com/smalluban))
+
+#### :house: Internal
+
+- `@ghostery/adblocker`
+  - Revert "Update local assets" [#5890](https://github.com/ghostery/adblocker/pull/5890) ([@smalluban](https://github.com/smalluban))
+  - Update local assets [#5819](https://github.com/ghostery/adblocker/pull/5819) (ghostery-adblocker-bot@users.noreply.github.com [@ghostery-adblocker-bot[bot]](https://github.com/ghostery-adblocker-bot[bot]))
+
+#### :nut_and_bolt: Dependencies
+
+- Build(deps): Bump the playwright group across 1 directory with 2 updates [#5859](https://github.com/ghostery/adblocker/pull/5859) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump tldts-experimental [#5867](https://github.com/ghostery/adblocker/pull/5867) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps-dev): Bump axios from 1.20.0 to 1.22.0 [#5883](https://github.com/ghostery/adblocker/pull/5883) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump http-cache-semantics from 4.2.0 to 4.3.0 [#5882](https://github.com/ghostery/adblocker/pull/5882) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump parse5 from 8.0.1 to 8.1.1 [#5881](https://github.com/ghostery/adblocker/pull/5881) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump postcss-selector-parser from 7.1.6 to 7.2.1 [#5880](https://github.com/ghostery/adblocker/pull/5880) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump ws from 8.22.0 to 8.23.1 [#5875](https://github.com/ghostery/adblocker/pull/5875) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump terser from 5.46.0 to 5.51.4 [#5872](https://github.com/ghostery/adblocker/pull/5872) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- Build(deps): Bump cross-spawn from 7.0.6 to 7.1.2 [#5871](https://github.com/ghostery/adblocker/pull/5871) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- `@ghostery/adblocker-electron-example`, `@ghostery/adblocker-electron-preload`, `@ghostery/adblocker-electron`
+  - Build(deps): Bump electron from 44.5.1 to 44.9.1 [#5864](https://github.com/ghostery/adblocker/pull/5864) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+- `@ghostery/adblocker-electron-preload`, `@ghostery/adblocker-webextension-cosmetics`, `@ghostery/adblocker-webextension-example`
+  - Build(deps-dev): Bump @types/chrome [#5857](https://github.com/ghostery/adblocker/pull/5857) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### Authors: 4
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- [@ghostery-adblocker-bot[bot]](https://github.com/ghostery-adblocker-bot[bot])
+- Dominik Lubański ([@smalluban](https://github.com/smalluban))
+- Ghostery Adblocker Bot (ghostery-adblocker-bot@users.noreply.github.com)
+
+---
+
 # v2.20.4 (Wed Dec 30 2026)
 
 #### :bug: Bug Fix
