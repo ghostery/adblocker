@@ -1,3 +1,15 @@
+# v2.20.4 (Wed Dec 30 2026)
+
+#### :bug: Bug Fix
+
+- chore(nodejs): update nodejs to 26.15.0 [#5885](https://github.com/ghostery/adblocker/pull/5885) ([@smalluban](https://github.com/smalluban))
+
+#### Authors: 1
+
+- Dominik Lubański ([@smalluban](https://github.com/smalluban))
+
+---
+
 # v2.20.2 (Wed Oct 28 2026)
 
 #### :bug: Bug Fix
