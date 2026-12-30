@@ -51,4 +51,8 @@ describe('#optimizeNetwork', () => {
       ).map((filter) => filter.toString()),
     ).to.have.lengthOf(1);
   });
+
+  it('does not combine filters with different option values', () => {
+    expect(optimizeNetwork(f(['$removeparam=a', '$removeparam=b']))).to.have.lengthOf(2);
+  });
 });
