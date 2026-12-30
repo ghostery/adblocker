@@ -7,7 +7,6 @@
  */
 
 import type { IMessageFromBackground } from '@ghostery/adblocker-content';
-import { URLSearchParams } from '@ghostery/url-parser';
 
 import Config from '../config.js';
 import { StaticDataView, sizeOfASCII, sizeOfByte, sizeOfBool } from '../data-view.js';
@@ -1442,14 +1441,20 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
 
         // If the request is allowed in any way, we match request removeparam.
         if (result.filter === undefined) {
-          const searchParamSeparatorIndex = request.url.indexOf('?');
-          if (
-            searchParamSeparatorIndex !== -1 &&
-            searchParamSeparatorIndex !== request.url.length - 1
-          ) {
-            const searchParamLiteral = request.url.slice(searchParamSeparatorIndex);
-            const searchParams = new URLSearchParams(searchParamLiteral);
-            let modified = false;
+          // The hash is not a part of the query, but Firefox keeps it in the URL of the request.
+          const hashIndex = request.url.indexOf('#');
+          const url = hashIndex === -1 ? request.url : request.url.slice(0, hashIndex);
+          const hash = request.url.slice(url.length);
+
+          const searchParamSeparatorIndex = url.indexOf('?');
+          if (searchParamSeparatorIndex !== -1 && searchParamSeparatorIndex !== url.length - 1) {
+            // Params stay as they are in the URL, as encoding them again would change
+            // the values of the ones that are not removed.
+            const searchParams = url
+              .slice(searchParamSeparatorIndex + 1)
+              .split('&')
+              .filter((param) => param !== '');
+            let keptParams = searchParams;
 
             // Handle $removeparam filters:
             // 1st priority: @@||<entity>$removeparam
@@ -1480,12 +1485,7 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
               if (key === '') {
                 // In case of non-existence of global exception, we will remove all params.
                 if (removeparamIgnoreFilter === undefined) {
-                  // We need to collect all keys before the execution of `delete()`.
-                  // Running `delete()` will inference with an iterator and its inner index.
-                  for (const key of Array.from(searchParams.keys())) {
-                    searchParams.delete(key);
-                  }
-                  modified = true;
+                  keptParams = [];
                 }
                 this.emit(
                   'filter-matched',
@@ -1495,30 +1495,22 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
                 break;
               }
 
-              if (
-                !key.startsWith('~') &&
-                // Try to find `?${key}` pattern.
-                searchParamLiteral.slice(1, key.length + 1) !== key &&
-                !searchParamLiteral.includes(`&${key}`)
-              ) {
+              const isRemoved = (param: string) => {
+                const name = param.split('=', 1)[0];
+                // Handle removeparam inversions.
+                return key.startsWith('~')
+                  ? name !== key.slice(1) && !removeparamExceptions.has(name)
+                  : name === key;
+              };
+
+              // Skip filters with nothing to remove from the URL.
+              if (!keptParams.some(isRemoved)) {
                 continue;
               }
 
               const exception = removeparamExceptions.get(key) ?? removeparamIgnoreFilter;
               if (exception === undefined) {
-                // Handle removeparam inversions.
-                if (key.startsWith('~')) {
-                  const inversionKey = key.slice(1);
-                  for (const param of Array.from(searchParams.keys())) {
-                    if (param !== inversionKey && !removeparamExceptions.has(param)) {
-                      searchParams.delete(param);
-                      modified = true;
-                    }
-                  }
-                } else {
-                  searchParams.delete(key);
-                  modified = true;
-                }
+                keptParams = keptParams.filter((param) => !isRemoved(param));
               }
               this.emit(
                 'filter-matched',
@@ -1527,14 +1519,11 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
               );
             }
 
-            if (modified) {
-              let url = request.url.slice(0, searchParamSeparatorIndex);
-              if (searchParams.size > 0) {
-                url += '?' + searchParams.toString();
-              }
+            if (keptParams.length !== searchParams.length) {
+              const query = keptParams.length > 0 ? `?${keptParams.join('&')}` : '';
 
               result.rewrite = {
-                url,
+                url: url.slice(0, searchParamSeparatorIndex) + query + hash,
               };
             }
           }

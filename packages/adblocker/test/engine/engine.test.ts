@@ -694,6 +694,56 @@ $csp=baz,domain=bar.com
         }
       });
 
+      describe('matches the exact name of the parameter', () => {
+        let engine: FilterEngine;
+        before(() => {
+          engine = Engine.parse('||foo.com$removeparam=utm', {
+            debug: true,
+          });
+        });
+        for (const url of [
+          'https://foo.com/?utm_source=organic',
+          'https://foo.com/?x=y&utm_source=organic',
+          'https://foo.com/?x=utm',
+          'https://foo.com/?UTM=a',
+          'https://foo.com/#/?utm=a',
+        ]) {
+          it(`does not rewrite "${url}"`, () => {
+            expect(engine.match(urlToDocumentRequest(url)).rewrite).to.be.eql(undefined);
+          });
+        }
+      });
+
+      describe('keeps the rest of the URL', () => {
+        for (const [option, url, expected] of [
+          // Encoding
+          [
+            'removeparam=utm',
+            'https://foo.com/?q=a+b%20c&url=https%3A%2F%2Fbar.com%2F&utm=a',
+            'https://foo.com/?q=a+b%20c&url=https%3A%2F%2Fbar.com%2F',
+          ],
+          [
+            'removeparam=utm',
+            'https://foo.com/?flag&empty=&v=dQw4&utm=a',
+            'https://foo.com/?flag&empty=&v=dQw4',
+          ],
+          // Hash
+          ['removeparam=utm', 'https://foo.com/?utm=a#hash', 'https://foo.com/#hash'],
+          ['removeparam=utm', 'https://foo.com/?utm=a&x=y#hash', 'https://foo.com/?x=y#hash'],
+          ['removeparam=~x', 'https://foo.com/?utm=a&x=a+b#hash', 'https://foo.com/?x=a+b#hash'],
+          ['removeparam', 'https://foo.com/?utm=a&x=y#hash', 'https://foo.com/#hash'],
+        ]) {
+          it(`$${option} rewrites "${url}" to "${expected}"`, () => {
+            const engine = Engine.parse(`||foo.com$${option}`, {
+              debug: true,
+            });
+            expect(engine.match(urlToDocumentRequest(url)).rewrite?.url).to.be.eql(expected);
+            // Rewriting it again would end in a redirect loop
+            expect(engine.match(urlToDocumentRequest(expected)).rewrite).to.be.eql(undefined);
+          });
+        }
+      });
+
       describe('exceptions', () => {
         let request: Request;
         before(() => {
