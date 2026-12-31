@@ -1356,6 +1356,118 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
   }
 
   /**
+   * Apply `$removeparam` filters to the query of the request. Returns the
+   * URL without the removed parameters, if any of them was removed.
+   */
+  private removeParams(request: Request): string | undefined {
+    // The hash is not a part of the query, but Firefox keeps it in the URL of the request.
+    const hashIndex = request.url.indexOf('#');
+    const queryEnd = hashIndex === -1 ? request.url.length : hashIndex;
+    const queryStart = request.url.indexOf('?') + 1;
+    if (queryStart === 0 || queryStart >= queryEnd) {
+      return undefined;
+    }
+
+    const isFilterExcluded = this.isFilterExcluded.bind(this);
+    const filters = this.removeparams.matchAll(request, isFilterExcluded);
+    if (filters.length === 0) {
+      return undefined;
+    }
+
+    // Params stay as they are in the URL, as encoding them again would change
+    // the values of the ones that are not removed.
+    const params: string[] = [];
+    const names: string[] = [];
+    for (const param of request.url.slice(queryStart, queryEnd).split('&')) {
+      if (param !== '') {
+        const nameEnd = param.indexOf('=');
+        params.push(param);
+        names.push(nameEnd === -1 ? param : param.slice(0, nameEnd));
+      }
+    }
+    const keptNames = new Set(names);
+    const namesCount = keptNames.size;
+
+    // Handle $removeparam filters:
+    // 1st priority: @@||<entity>$removeparam
+    // 2nd priority: ||<entity>$removeparam
+    // 3rd priority: @@||<entity>$removeparam=x
+    // 4th priority: ||<entity>$removeparam=x
+    const removeparamFilters: Map<string, NetworkFilter> = new Map();
+    const removeparamExceptions: Map<string, NetworkFilter> = new Map();
+    for (const filter of filters) {
+      const key = filter.removeparam!;
+      if (filter.isException()) {
+        removeparamExceptions.set(key, filter);
+      } else if (key === '' || key.startsWith('~') || keptNames.has(key)) {
+        // Most of the filters name a parameter which is not in the URL, so they
+        // are dropped here instead of being checked against every parameter.
+        removeparamFilters.set(key, filter);
+      }
+    }
+    if (removeparamFilters.size === 0) {
+      return undefined;
+    }
+
+    const removeparamIgnoreFilter: NetworkFilter | undefined =
+      this.exceptions.match(request, isFilterExcluded) || removeparamExceptions.get('');
+
+    for (const [key, filter] of removeparamFilters) {
+      // Remove all params in case of option value is empty.
+      // We will not match individual exceptions since it has a higher priority than them.
+      if (key === '') {
+        // In case of non-existence of global exception, we will remove all params.
+        if (removeparamIgnoreFilter === undefined) {
+          keptNames.clear();
+        }
+        this.emit(
+          'filter-matched',
+          { filter, exception: removeparamIgnoreFilter },
+          { request, filterType: FilterType.NETWORK },
+        );
+        break;
+      }
+
+      let removedNames: string[] = [];
+      if (key.startsWith('~')) {
+        // Handle removeparam inversions.
+        const inversionKey = key.slice(1);
+        removedNames = Array.from(keptNames).filter(
+          (name) => name !== inversionKey && !removeparamExceptions.has(name),
+        );
+      } else if (keptNames.has(key)) {
+        removedNames = [key];
+      }
+
+      // Skip filters with nothing to remove from the URL.
+      if (removedNames.length === 0) {
+        continue;
+      }
+
+      const exception = removeparamExceptions.get(key) ?? removeparamIgnoreFilter;
+      if (exception === undefined) {
+        for (const name of removedNames) {
+          keptNames.delete(name);
+        }
+      }
+      this.emit(
+        'filter-matched',
+        { filter, exception },
+        { request, filterType: FilterType.NETWORK },
+      );
+    }
+
+    if (keptNames.size === namesCount) {
+      return undefined;
+    }
+
+    const keptParams = params.filter((_, index) => keptNames.has(names[index]));
+    const query = keptParams.length > 0 ? `?${keptParams.join('&')}` : '';
+
+    return request.url.slice(0, queryStart - 1) + query + request.url.slice(queryEnd);
+  }
+
+  /**
    * Decide if a network request (usually from WebRequest API) should be
    * blocked, redirected or allowed.
    */
@@ -1441,91 +1553,9 @@ export default class FilterEngine extends EventEmitter<EngineEventHandlers> {
 
         // If the request is allowed in any way, we match request removeparam.
         if (result.filter === undefined) {
-          // The hash is not a part of the query, but Firefox keeps it in the URL of the request.
-          const hashIndex = request.url.indexOf('#');
-          const url = hashIndex === -1 ? request.url : request.url.slice(0, hashIndex);
-          const hash = request.url.slice(url.length);
-
-          const searchParamSeparatorIndex = url.indexOf('?');
-          if (searchParamSeparatorIndex !== -1 && searchParamSeparatorIndex !== url.length - 1) {
-            // Params stay as they are in the URL, as encoding them again would change
-            // the values of the ones that are not removed.
-            const searchParams = url
-              .slice(searchParamSeparatorIndex + 1)
-              .split('&')
-              .filter((param) => param !== '');
-            let keptParams = searchParams;
-
-            // Handle $removeparam filters:
-            // 1st priority: @@||<entity>$removeparam
-            // 2nd priority: ||<entity>$removeparam
-            // 3rd priority: @@||<entity>$removeparam=x
-            // 4th priority: ||<entity>$removeparam=x
-            const removeparamFilters: Map<string, NetworkFilter> = new Map();
-            const removeparamExceptions: Map<string, NetworkFilter> = new Map();
-            for (const filter of this.removeparams.matchAll(
-              request,
-              this.isFilterExcluded.bind(this),
-            )) {
-              if (filter.isException()) {
-                removeparamExceptions.set(filter.removeparam!, filter);
-              } else {
-                removeparamFilters.set(filter.removeparam!, filter);
-              }
-            }
-            const removeparamIgnoreFilter: NetworkFilter | undefined =
-              // `result.exception` is conditionally matched only if `result.filter` is available.
-              (result.filter === undefined
-                ? this.exceptions.match(request, this.isFilterExcluded.bind(this))
-                : result.exception) || removeparamExceptions.get('');
-
-            for (const [key, filter] of removeparamFilters) {
-              // Remove all params in case of option value is empty.
-              // We will not match individual exceptions since it has a higher priority than them.
-              if (key === '') {
-                // In case of non-existence of global exception, we will remove all params.
-                if (removeparamIgnoreFilter === undefined) {
-                  keptParams = [];
-                }
-                this.emit(
-                  'filter-matched',
-                  { filter, exception: removeparamIgnoreFilter },
-                  { request, filterType: FilterType.NETWORK },
-                );
-                break;
-              }
-
-              const isRemoved = (param: string) => {
-                const name = param.split('=', 1)[0];
-                // Handle removeparam inversions.
-                return key.startsWith('~')
-                  ? name !== key.slice(1) && !removeparamExceptions.has(name)
-                  : name === key;
-              };
-
-              // Skip filters with nothing to remove from the URL.
-              if (!keptParams.some(isRemoved)) {
-                continue;
-              }
-
-              const exception = removeparamExceptions.get(key) ?? removeparamIgnoreFilter;
-              if (exception === undefined) {
-                keptParams = keptParams.filter((param) => !isRemoved(param));
-              }
-              this.emit(
-                'filter-matched',
-                { filter, exception },
-                { request, filterType: FilterType.NETWORK },
-              );
-            }
-
-            if (keptParams.length !== searchParams.length) {
-              const query = keptParams.length > 0 ? `?${keptParams.join('&')}` : '';
-
-              result.rewrite = {
-                url: url.slice(0, searchParamSeparatorIndex) + query + hash,
-              };
-            }
+          const url = this.removeParams(request);
+          if (url !== undefined) {
+            result.rewrite = { url };
           }
         }
       }
