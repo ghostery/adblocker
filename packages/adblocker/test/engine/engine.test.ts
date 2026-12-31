@@ -727,6 +727,8 @@ $csp=baz,domain=bar.com
             'https://foo.com/?flag&empty=&v=dQw4&utm=a',
             'https://foo.com/?flag&empty=&v=dQw4',
           ],
+          // Value with "="
+          ['removeparam=utm', 'https://foo.com/?utm=a=b&x=c==', 'https://foo.com/?x=c=='],
           // Hash
           ['removeparam=utm', 'https://foo.com/?utm=a#hash', 'https://foo.com/#hash'],
           ['removeparam=utm', 'https://foo.com/?utm=a&x=y#hash', 'https://foo.com/?x=y#hash'],
@@ -2324,6 +2326,37 @@ describe('events', () => {
 
     expect(filter!.toString()).to.be.equal('||bar.com');
     expect(exception!.toString()).to.be.equal('@@||bar.com');
+  });
+
+  describe('$removeparam', () => {
+    async function getMatchedFilters(filters: string, url: string) {
+      // No `debug` option, as it sorts the filters, and they should apply in the given order
+      const engine = Engine.parse(filters);
+      const matched: string[] = [];
+      engine.on('filter-matched', ({ filter }) => matched.push(filter!.toString()));
+
+      engine.match(Request.fromRawDetails({ url }));
+      // Handlers are called in microtasks, which run before the test continues
+      await Promise.resolve();
+
+      return matched;
+    }
+
+    it('does not emit filter-matched for a parameter removed by an earlier filter', async () => {
+      const matched = await getMatchedFilters(
+        `
+          ||foo.com^$removeparam=~x
+          ||foo.com^$removeparam=utm
+        `,
+        'https://foo.com/?utm=a&x=y',
+      );
+      expect(matched).to.be.eql(['||foo.com^$removeparam=~x']);
+    });
+
+    it('does not emit filter-matched for an empty query', async () => {
+      const matched = await getMatchedFilters('||foo.com^$removeparam', 'https://foo.com/?#hash');
+      expect(matched).to.be.eql([]);
+    });
   });
 
   it('emits generichide exceptions in filter-matched', async () => {
