@@ -1,3 +1,16 @@
+# v2.20.7 (Thu Dec 31 2026)
+
+#### :bug: Bug Fix
+
+- `@ghostery/adblocker`
+  - fix(optimizer): do not merge filters with different option values [#5896](https://github.com/ghostery/adblocker/pull/5896) ([@chrmod](https://github.com/chrmod))
+
+#### Authors: 1
+
+- Krzysztof Modras ([@chrmod](https://github.com/chrmod))
+
+---
+
 # v2.20.5 (Wed Dec 30 2026)
 
 #### :bug: Bug Fix
