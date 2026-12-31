@@ -168,7 +168,9 @@ const OPTIMIZATIONS: IOptimization[] = [
       );
     },
     groupByCriteria: (filter: NetworkFilter) =>
-      '' + (filter.getMask() & ~NETWORK_FILTER_MASK.isRegex & ~NETWORK_FILTER_MASK.isFullRegex),
+      (filter.getMask() & ~NETWORK_FILTER_MASK.isRegex & ~NETWORK_FILTER_MASK.isFullRegex) +
+      ':' +
+      (filter.optionValue ?? ''),
     select: (filter: NetworkFilter) =>
       filter.domains === undefined &&
       filter.denyallow === undefined &&
