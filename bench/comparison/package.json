@@ -16,7 +16,7 @@
   },
   "scripts": {
     "download-requests": "make requests.json",
-    "postinstall": "yarn run download-requests"
+    "postinstall": "npm run download-requests"
   },
   "bugs": {
     "url": "https://github.com/ghostery/adblocker/issues"
@@ -27,8 +27,12 @@
     "@gorhill/ubo-core": "^0.1.30",
     "abp-filter-parser": "^0.2.0",
     "adblock-rs": "0.13.2",
-    "fast-hosts-lookup": "https://github.com/mjethani/fast-hosts-lookup.git#commit=9136bb8c331ee5dba8ac1a0018552cace11e2afa",
+    "fast-hosts-lookup": "git+https://github.com/mjethani/fast-hosts-lookup.git#9136bb8c331ee5dba8ac1a0018552cace11e2afa",
     "tldts-experimental": "^7.4.10"
+  },
+  "allowScripts": {
+    "adblock-rs": true,
+    "fsevents": false
   },
   "contributors": [
     {

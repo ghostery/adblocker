@@ -71,13 +71,12 @@ The library supports 99% of all filters from the Easylist and uBlock Origin proj
 
 ## Contributing
 
-This project makes use of [lerna](https://github.com/lerna/lerna) and [yarn workspaces](https://yarnpkg.com/lang/en/docs/workspaces/) under the hood. Quickly get started with:
+This project makes use of [lerna](https://github.com/lerna/lerna) and [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces) under the hood. Quickly get started with:
 
 1. Fork and clone the repository,
-2. Enable corepack: `corepack enable`,
-3. Install dependencies: `yarn install --immutable`,
-4. Build: `yarn build`,
-5. Test: `yarn test`.
+2. Install dependencies: `npm ci`,
+3. Build: `npm run build`,
+4. Test: `npm test`.
 
 For any questions, feel free to [open an issue](https://github.com/ghostery/adblocker/issues/new) or a pull request to get some help!
 

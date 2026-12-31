@@ -47,17 +47,17 @@ Blocking ads in Puppeteer using [@ghostery/adblocker-puppeteer](https://github.c
 
 Build code
 ```sh
-$ yarn build
+$ npm run build
 ```
 
 Start example as commonjs module
 ```sh
-$ yarn start:commonjs
+$ npm run start:commonjs
 ```
 
 Or, start example as esm module
 ```sh
-$ yarn start:esm
+$ npm run start:esm
 ```
 
 Checkout [src/index.ts](https://github.com/ghostery/adblocker/blob/master/packages/adblocker-puppeteer-example/src/index.ts) for more details!

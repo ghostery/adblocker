@@ -20,18 +20,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Enable Corepack
-        run: corepack enable
 
       - name: Use node ${{ matrix.node }}
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
         with:
-          cache: yarn
+          cache: npm
           node-version: ${{ matrix.node }}
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: npm ci
 
       - name: Detect Playwright version
         id: playwright-version
@@ -44,16 +42,16 @@ jobs:
           key: ${{ runner.os }}-playwright-${{ steps.playwright-version.outputs.version }}
 
       - name: Build
-        run: yarn build
+        run: npm run build
 
       - name: Lint
-        run: yarn lint
+        run: npm run lint
 
       - name: Install Playwright browsers
-        run: yarn workspace @ghostery/adblocker-playwright exec playwright install
+        run: npm exec --workspace=@ghostery/adblocker-playwright -- playwright install
 
       - name: Install Puppeteer browsers
-        run: yarn workspace @ghostery/adblocker-puppeteer exec puppeteer browsers install
+        run: npm exec --workspace=@ghostery/adblocker-puppeteer -- puppeteer browsers install
 
       - name: Test
-        run: yarn test
+        run: npm test
