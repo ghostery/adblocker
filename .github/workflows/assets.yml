@@ -13,21 +13,19 @@ jobs:
     if: github.repository_owner == 'ghostery'
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-      - name: Enable Corepack
-        run: corepack enable
 
       - name: Use node
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
         with:
-          cache: yarn
+          cache: npm
           node-version-file: '.tool-versions'
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: npm ci
 
       - name: Build
-        run: yarn build
+        run: npm run build
 
       - name: Fetch latest assets
         id: fetch
@@ -39,7 +37,7 @@ jobs:
         id: codebooks
         working-directory: ./packages/adblocker/
         run: |
-          yarn generate-codebooks
+          npm run generate-codebooks
 
       - uses: actions/create-github-app-token@f8d387b68d61c58ab83c6c016672934102569859 # v3.0.0
         id: generate-token

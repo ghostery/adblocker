@@ -20,24 +20,22 @@ jobs:
           git fetch --depth=1 origin +refs/tags/*:refs/tags/*
           git fetch --no-tags --prune --depth=1 origin +refs/heads/*:refs/remotes/origin/*
           git fetch --prune --unshallow
-      - name: Enable Corepack
-        run: corepack enable
 
       - name: Use node
         uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
         with:
-          cache: yarn
+          cache: npm
           node-version-file: '.tool-versions'
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        run: yarn install --immutable
+        run: npm ci
 
       - name: Build
-        run: yarn build
+        run: npm run build
 
       - name: Lint
-        run: yarn lint
+        run: npm run lint
 
       - name: Generate a token
         id: generate-token
@@ -47,6 +45,6 @@ jobs:
           private-key: ${{ secrets.ADBLOCKERBOT_PRIVATE_KEY }}
 
       - name: Create release
-        run: yarn release
+        run: npm run release
         env:
           GH_TOKEN: ${{ steps.generate-token.outputs.token }}

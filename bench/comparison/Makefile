@@ -65,8 +65,8 @@ hosts-lookup:
 	$(node_command) run.js hosts-lookup $(run_options)
 
 deps:
-	cd ../.. && yarn install --immutable && yarn build
-	yarn install --immutable
+	cd ../.. && npm ci && npm run build
+	npm ci
 
 run: deps url tldts cliqz ublock adblockplus brave adblockfast
 
