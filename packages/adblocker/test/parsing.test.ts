@@ -14,7 +14,7 @@ import NetworkFilter from '../src/filters/network.js';
 import { parseFilters } from '../src/lists.js';
 import { hashStrings, tokenize } from '../src/utils.js';
 import { HTMLSelector, HTMLModifier } from '../src/html-filtering.js';
-import { NORMALIZED_TYPE_TOKEN, hashHostnameBackward } from '../src/request.js';
+import Request, { NORMALIZED_TYPE_TOKEN, hashHostnameBackward } from '../src/request.js';
 import FilterEngine from '../src/engine/engine.js';
 
 function h(hostnames: string[]): Uint32Array {
@@ -182,6 +182,29 @@ describe('Network filters', () => {
       checkToString('@@||foo.com|', '@@||foo.com^');
       checkToString('|foo.com|', '|foo.com|');
       checkToString('foo.com|', 'foo.com|');
+    });
+
+    it('preserves hostname patterns when parsed again', () => {
+      const request = (url: string) =>
+        Request.fromRawDetails({ url: `https://${url}`, type: 'script' });
+
+      for (const [line, miss] of [
+        ['||cdn.example/ads.js$script', 'cdn.example//ads.js'],
+        ['@@||cdn.example/ads.js|', 'cdn.example/ads.js?x'],
+        ['||cdn.example/ad*.js', 'cdn.example/ad.css'],
+        ['||cdn.example^ads.js', 'cdn.example/path/ads.js'],
+        ['||cdn.example/ads.js^|', 'cdn.example/ads.js?x'],
+        ['||cdn.example^*', 'cdn.example.cdn.example/ads.js'],
+        ['||cdn.example/ad**|', 'cdn.example/content.js'],
+        ['||cdn.*/ads.js', 'other.example/ads.js'],
+        ['||cdn.example*', 'other.example/ads.js'],
+      ]) {
+        const printed = NetworkFilter.parse(line)!.toString();
+        const reparsed = NetworkFilter.parse(printed)!;
+        expect(reparsed.match(request('cdn.example/ads.js')), line).to.be.true;
+        expect(reparsed.match(request(miss)), line).to.be.false;
+        expect(printed).to.equal(line);
+      }
     });
 
     it('pprint domain', () => {

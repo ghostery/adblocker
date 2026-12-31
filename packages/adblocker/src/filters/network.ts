@@ -1558,10 +1558,12 @@ export default class NetworkFilter implements IFilter {
 
     if (this.hasHostname()) {
       filter += this.getHostname();
-      filter += '^';
-    }
-
-    if (this.isFullRegex()) {
+      filter += this.filter ?? (this.isRegex() ? '*' : '^');
+      // The parser consumes a lone '^' or one trailing '*'. Keep the stored suffix intact.
+      if (this.filter === '^' || this.filter?.endsWith('*')) {
+        filter += '*';
+      }
+    } else if (this.isFullRegex()) {
       filter += `/${this.getRegex().source}/`;
     } else if (this.isRegex()) {
       filter += this.getRegex().source;
@@ -1569,7 +1571,7 @@ export default class NetworkFilter implements IFilter {
       filter += this.getFilter();
     }
 
-    if (this.isRightAnchor() && filter[filter.length - 1] !== '^') {
+    if (this.isRightAnchor() && (this.hasFilter() || !filter.endsWith('^'))) {
       filter += '|';
     }
 
