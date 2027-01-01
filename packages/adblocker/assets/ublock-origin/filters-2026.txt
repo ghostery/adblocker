@@ -1276,10 +1276,9 @@ apps2app.com##+js(rmnt, script, blur)
 apps2app.com##+js(nowoif, _blank)
 apps2app.com##.ads
 ! https://github.com/uBlockOrigin/uAssets/issues/35448
-ilforumdeibrutti.is##+js(rmnt, script, %2Fadblock%7Csimgad%7Cpublishertag%7Cad-banner%7Cgetcomputedstyle%7Coffsetheight%2Fi)
-||ilforumdeibrutti.is/js/site-core.js
-ilforumdeibrutti.is##style:has-text(html.sc-ok):remove()
-ilforumdeibrutti.is###sc-loading
+ilforumdeibrutti.is##+js(rmnt, script, %2Fadblock%7CgetBoundingClientRect%7Cad-banner%7Cdisattiva%20il%20blocco%2Fi)
+ilforumdeibrutti.is##.fdb-google-rail
+ilforumdeibrutti.is##.adsbygoogle
 ||ilforumdeibrutti.is/js/fdb-ui.js
 ! https://github.com/uBlockOrigin/uAssets/issues/33555
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=i24news.tv
@@ -2292,3 +2291,43 @@ thothd.com##.top
 ||thothd.com/ads/native/
 thothd.com##.thd-nat1
 thothd.com##.nt-ad
+! https://streamfiles.net/y79yq3l2xrul.html - NSFW
+*$popup,3p,domain=streamfile.cc
+*$image,redirect-rule=1x1.gif,domain=streamfile.cc
+*$xhr,redirect-rule=noop.txt,domain=streamfile.cc
+*$script,frame,3p,denyallow=cloudflare.com|google.com|gstatic.com|hcaptcha.com|recaptcha.net|streamfile.net|streamfiles.site,domain=streamfile.cc
+streamfile.cc##.rh-ad
+streamfile.*##+js(json-prune, ad_code)
+streamfile.*##+js(rmnt, script, popundersPerIP)
+streamfile.*##+js(nowoif)
+! https://github.com/uBlockOrigin/uAssets/issues/36137
+content.st,embedorigin.cc,framestream.cv##+js(nowoif)
+framestream.cv##+js(set, HTMLAnchorElement.prototype.click, noopFunc)
+filmizip.com##a[href^="https://brinkcommutingniece.com/"]
+||ad.flipboard.com^
+||dencheeksisfac.com
+||ser-fox-32.site^
+! https://github.com/uBlockOrigin/uAssets/issues/36138
+vpnjantit.com##+js(no-fetch-if, %2Fadsbygoogle%7Cdoubleclick%7Cfundingchoicesmessages%5C.google%5C.com%7Cgoogletagservices%2F)
+@@||vpnjantit.com^$ghide
+vpnjantit.com##.cn-ad
+vpnjantit.com##.ad-inline
+! https://github.com/uBlockOrigin/uAssets/issues/36071
+myhentaicomics.com##center > div[style*="min-height:"]:has(> iframe[src="https://myhentaicomics.com/maincandy"])
+myhentaicomics.com###Sliders
+myhentaicomics.com##.comics-grid > li.image-blocks.item:has(> div.image-container > center > div > iframe[src^="https://myhentaicomics.com/"])
+||deepnudehd.com/creo/undr/banners/
+||vudofwadca.in^
+||white-wolf-media.com^
+! https://github.com/uBlockOrigin/uAssets/issues/36060
+||cruzswim.org^
+||fastchunk.net^
+||handwriteouchsinner.com^
+||lvrwrfsphjpew.website^
+||static-tile.com^
+! https://cum.st/ popunder/popup
+cum.st##+js(trusted-set-local-storage-item, popunderEpm3hTimestamp, %24now%24)
+! https://github.com/uBlockOrigin/uAssets/issues/29501
+videplay.us##+js(rmnt, script, _0x, excludes, player)
+! abcfiles.cam ad popups
+abcfiles.cam##+js(nowoif, _blank)
