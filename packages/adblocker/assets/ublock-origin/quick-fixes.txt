@@ -328,6 +328,8 @@ bg-gledai.video,gledaitv.*,cdn.gledaitv.*##.stop-drundrundrun:remove()
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,domain=bg-gledai.video,redirect=google-ima.js
 ||viads.com^$script,domain=bg-gledai.video,redirect=noopjs
 ! https://github.com/uBlockOrigin/uAssets/issues/1093
+seirsanduk.*##+js(no-fetch-if, adcheck%3D)
+seirsanduk.*##+js(no-fetch-if, yamaexchange.com)
 @@||ads.*.js|$script,3p,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||ads.*.js?$script,3p,domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
 @@||kupuvamsamo.online/adserver.js$domain=seirsanduk.*|seir-sanduk.com|seirsanduk.com|seirsanduk.net|seirsanduk.online
@@ -540,56 +542,68 @@ socialxup.com##[data-track] a
 socialxup.com##div[role="complementary"] > div > div > div:not(:has(> a[data-track-context]))
 socialxup.com##p:has(a[href*="xdepot.link"])
 ! https://pahe.ink/under-siege-1992-remastered-bluray-480p-720p-1080p-2160p/
-@@?$xhr,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-@@*$script,image,css,3p,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+@@?$xhr,domain=intercelestial.com|pahe.plus
+@@*$script,image,css,3p,domain=intercelestial.com|pahe.plus
 @@/^https:\/\/[^\/]+\/[^?]/$frame,xhr,3p,domain=intercelestial.com|pahe.plus
+@@/^https:\/\/[^\/]+\/\?(?!tid=)[a-z]{1,6}=[0-9a-f]{4,16}$/$frame,3p,domain=intercelestial.com|pahe.plus
 @@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
-@@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-@@*$image,1p,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-@@||h8ww9.clksz.com^
-@@||zmfcxr.srnky.com^
+@@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus
 ! /(?<!litespeed)\/js\/[a-z0-9]{11,}(?:\.min)?\.m?js/$script,1p,important,redirect=noopjs,domain=intercelestial.com|pahe.plus
 /\/\d{1,2}\/[a-f0-9]{32}$/$3p,important,domain=intercelestial.com|pahe.plus
-! /^https:\/\/intercelestial\.com\/wp-(?:includes\/js\/(?!(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-(?:release|loader)|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$))|content\/(?!litespeed\/)(?:[\w-]+\/)+js\/(?!(?:index|libs-script\.min|main|penci-lazy|post-like|widget-tabs)\.js(?:\?|$))[^\/?#]+(?:\?|$))/$script,1p,important,redirect=noopjs,domain=intercelestial.com
+/^https:\/\/intercelestial\.com\/wp-(?:includes\/js\/(?!(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-(?:release|loader)|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$))|content\/(?!litespeed\/)(?:[\w-]+\/)+js\/(?!(?:index|libs-script\.min|main|penci-lazy|post-like|widget-tabs)\.js(?:\?|$))[^\/?#]+(?:\?|$))/$script,1p,important,redirect=noopjs,domain=intercelestial.com
+/^https:\/\/intercelestial\.com\/wp-includes\/js\/jquery\/jquery(?:\.min\.js\?ver=[0-9a-f]{10}$|-[0-9a-f]{8}\.)/$script,xhr,1p,important,domain=intercelestial.com
+/^https:\/\/intercelestial\.com\/\?[\w-]{1,30}=\d{4,9}$/$xhr,1p,important,domain=intercelestial.com
 /^https:\/\/pahe\.plus\/(?:cloud_theme\/(?:build\/)?)?js\/(?!(?:ads|script\.min)\.js(?:\?|$))[^\/?#]+(?:\?|$)/$script,1p,important,redirect=noopjs,domain=pahe.plus
+/^https:\/\/pahe\.plus\/(?:\w{6}$|(?:cloud_theme\/(?:build\/)?)?js\/(?!(?:ads|script\.min)\.js(?:\?ver=\d+\.[\d.]+)?$))/$script,xhr,1p,important,domain=pahe.plus
 ! $script,1p,replace=/^[\s\S]+\.head\|\|[^()|]+\.documentElement\)\.appendChild\([^()]+\);if\(![^()]+\)[^()]+\(\);?\};[^()]+\(\);?\}catch\([^()]+\)\{\}[\s\S]*$//,domain=intercelestial.com|pahe.plus
 ! $script,1p,replace=/^[\s\S]+?\b(\w{1\,9})\.charAt\(\(\1\.indexOf\([\s\S]+$//,domain=intercelestial.com|pahe.plus
 ||dd133.com/vignette.min.js$important,domain=intercelestial.com|pahe.plus
 *$script,1p,redirect-rule=noopjs,domain=intercelestial.com|pahe.plus
 *$image,1p,redirect-rule=32x32.png,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-||googletagmanager.com/gtag/js?$important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-||if.chrismtilbury.com^$important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##a[href][target="_blank"]:style(visibility: hidden)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(trusted-prevent-dom-bypass, Node.prototype.appendChild, Element.prototype.getComputedStyle)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#.td-post-template-default.td-container, .banner-inner
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#a[href][target="_blank"]
-@@||pagead2.googlesyndication.com^$xhr,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(no-fetch-if, googlesyndication)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(set, blurred, false)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(acs, EventTarget.prototype.addEventListener, delete%20window)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#^script:has-text(/;break;case \$\.|adb_detected|AdBlockCheck/)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(remove-node-text, script, %2Fadb_detected%7CAdBlockCheck%7C%3Bbreak%3Bcase%20%5C%24%5C.%2Fi)
+||googletagmanager.com/gtag/js?$script,xhr,important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+||if.chrismtilbury.com^$script,xhr,important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+*$beacon,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+@@||shrinkearn.com/cloud_theme/build/js/script.min.js?$domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##a[href][target="_blank"]:style(display: none !important;)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rmnt, script, %2Fdd133%5C.com%5C%2Fvignette%5C.min%5C.js%2F)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(aeld, DOMContentLoaded, please_disable_adblock)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##^script:has-text(;break;case)
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rmnt, script, %3Bbreak%3Bcase)
-intercelestial.com,pahe.plus##+js(disable-newtab-links)
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##^script:has-text(/\;break\;case|adblock_message/)
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rmnt, script, %2F%5C%3Bbreak%5C%3Bcase%7Cadblock_message%2F)
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(set, blurred, false)
+$doc,replace=/<script\b([^>]*?\bsrc="https?:\/\/)[\w.-]+(?=\/cloud_theme\/build\/js\/script\.min\.js)/<script referrerpolicy="no-referrer"\$1shrinkearn.com/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+! $doc,replace=/(<a\b[^>]*?)\btarget=(["']?)_blank\2(?=[^>]*>\s*<img)/\$1style="display:none!important" data-target="_blank"/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+/cloud_theme/build/js/script.min.js$script,replace=/(?<=JavaScript requires jQuery"\);)[\s\S]*?(?=!function\(t\)\{"use strict";var e=jQuery\.fn\.jquery)|(?<=i\.call\(t\,e\)\}\)\}\)\}\(jQuery\);)[\s\S]*?(?=\/\*\*\s+\* Owl Carousel)|(?<=window\.Zepto\|\|window\.jQuery\,window\,document\);)[\s\S]*?(?=\/\*! WOW)|(?<=navigator\.userAgent\)\}\,e\}\(\)\}\)\.call\(this\);)[\s\S]*?(?=\/\*!\s+\* clipboard\.js)|(?<=e\.exports\}var n\,r\}\);)[\s\S]*?(?=if \(typeof WOW)//g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+pahe.plus##+js(disable-newtab-links)
 pahe.plus##+js(set, blurred, false)
 ! New
-intercelestial.com,pahe.plus##+js(set, onclick, null)
-intercelestial.com,pahe.plus##+js(set, onmousedown, null)
+pahe.plus##+js(set, onclick, null)
+pahe.plus##+js(set, onmousedown, null)
 linegee.net,teknoasian.com##.right-sidebar.penci_sidebar.container,.penci-home-popular-posts.container,p,ul,li,[href*="s0-greate"],#sidebar,.post-pagination,.single-breadcrumb.penci-breadcrumb.container,.penci-move-title-above.post-image,#footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption
 linegee.net,teknoasian.com##+js(nowoif)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[style*="display: block !important;"]:shadow([id])
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##body[class][style*="overflow:"]:shadow(div[id])
 linegee.net,teknoasian.com##+js(set, navigator.userActivation.isActive, false)
-linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(acs, atob, %2F__%7CaHR%2F)
+linegee.net,teknoasian.com,pahe.plus##+js(acs, atob, %2F__%7CaHR%2F)
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfractal.com"]
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
 pahe.plus##+js(rpnt, script, %2F%5C%22Got%20it%5C!%5C%22%5C%7D%5C%3B.*%2Fs, %22Got%20it!%22%7D%3B)
 ||pahe.plus^$doc,replace=/("cookie_button":"Got it!"\};)[\s\S]{3000\,}?(\/\* \]\]> \*\/)/\$1\$2/
-||pahe.plus/cloud_theme/build/js/script-$xhr,important,domain=pahe.plus
-/pahe\.plus\/\w{6}$/$xhr,important,domain=pahe.plus
+||pahe.plus^$script,1p,replace=/^[\s\S]*?\d\*-\d+\+-\d[\s\S]*$//
+||pahe.plus^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
+||intercelestial.com^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
+||pahe.plus^$doc,replace=/(var (\w+)=\{\}\,(\w+)=\2;(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*)(?:(?:(?!(?:\2|\3)\[)[\s\S])+?((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+))?(?:(?!(?:\2|\3)\[)[\s\S]){15000\,}?(?:((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+)(?:(?!(?:\2|\3)\[)[\s\S])+?)?(?=(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*\s*<\/script)/\$1\$4\$5/
+||pahe.plus^$doc,replace=/animation:[^;{}]*\bforwards\b[^;{}]*//g
+pahe.plus##^body:has(a.get-link) script:not([src]):has-text(/^[\s\S]{15000}/)
+||pahe.plus^$doc,replace=/(?<=<script>)(?:(?!<\/script)[\s\S]){200\,4000}?(?=var LLPayload=)//
+||intercelestial.com^$doc,replace=/return\{(?:'ok'|"ok"|ok)\s*:\s*(?:!\([^()]*(?:\([^()]*\)[^()]*)*\)|!!\[\]|!0|true|1)\s*\,\s*(?:'path'|"path"|path)\s*:\s*['"]([A-Za-z])['"]\}/return arguments[0]['length']=0\,{'ok':!1,'path':'\$1'}/g
+||intercelestial.com^$doc,replace=/if\((\w+)\(\)\)(\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*);/if(\$1()&&0)\$2[\$2['length']]=\$3;/g
+||intercelestial.com^$doc,replace=/(\w+)\(\)&&\((\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*)\)/\$1()&&0/g
+||pahe.plus^$doc,replace=/return\{(?:'ok'|"ok"|ok)\s*:\s*(?:!\([^()]*(?:\([^()]*\)[^()]*)*\)|!!\[\]|!0|true|1)\s*\,\s*(?:'path'|"path"|path)\s*:\s*['"]([A-Za-z])['"]\}/return arguments[0]['length']=0\,{'ok':!1,'path':'\$1'}/g
+||pahe.plus^$doc,replace=/if\((\w+)\(\)\)(\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*);/if(\$1()&&0)\$2[\$2['length']]=\$3;/g
+||pahe.plus^$doc,replace=/(\w+)\(\)&&\((\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*)\)/\$1()&&0/g
+||intercelestial.com^$csp=script-src * 'unsafe-inline'
+||pahe.plus^$csp=script-src * 'unsafe-inline'
+intercelestial.com,pahe.plus##+js(aopw, HTMLScriptElement.prototype.text)
 pahe.plus##^script:has-text(button.btn-captcha)
 pahe.plus##+js(rmnt, script, button.btn-captcha)
 pahe.plus##^body:has(#link-view) > :has(form button):not(:has(#link-view, header, footer))
@@ -605,33 +619,34 @@ intercelestial.com#@#+js(abort-on-property-write, onmousedown)
 intercelestial.com#@#+js(abort-on-property-write, onclick)
 intercelestial.com##+js(set, HTMLButtonElement.prototype.__o1, 1)
 intercelestial.com##+js(ra, style, body, stay)
-intercelestial.com,pahe.plus##+js(rmnt, script, %2FgetOwnPropertyNames%5B%5Cs%5CS%5D%2BReferenceError%2F)
+pahe.plus##+js(rmnt, script, %2FgetOwnPropertyNames%5B%5Cs%5CS%5D%2BReferenceError%2F)
 intercelestial.com##^body:has(#header) > :has(button[formmethod]):not(:has(#header))
 ! intercelestial.com,pahe.plus##+js(aopr, HTMLButtonElement.prototype.form)
 intercelestial.com,pahe.plus##^style:has-text(/animation:[^;}]*\b(?:backwards|both)\b/)
-intercelestial.com,pahe.plus##+js(rmnt, style, %2Fanimation%3A%5B%5E%3B%7D%5D*%5Cb(%3F%3Abackwards%7Cboth)%5Cb%2F)
+pahe.plus##+js(rmnt, style, %2Fanimation%3A%5B%5E%3B%7D%5D*%5Cb(%3F%3Abackwards%7Cboth)%5Cb%2F)
 pahe.plus##*::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 pahe.plus##*::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 pahe.plus##*:not(nav, [style*="background"]):style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-! [dup] from ublock-origin/quick-fixes.txt
-! intercelestial.com,pahe.plus##+js(disable-newtab-links)
 intercelestial.com##a[href^="https://ardance.org/"]
 intercelestial.com##div:has(> a[href^="https://ardance.org/"]:only-child)
-intercelestial.com##.penci-header-wrap > div:has(a[target="_blank"])
-intercelestial.com##.penci-header-wrap > center::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-intercelestial.com##.penci-header-wrap > center::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com##.penci-header-wrap > div:has(a[target="_blank"] > *)
+intercelestial.com##.penci-header-wrap > center:has(> *)::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com##.penci-header-wrap > center:has(> *)::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 intercelestial.com###xxc:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 intercelestial.com###xxc::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 intercelestial.com###xxc::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-intercelestial.com###penci-post-entry-inner > center:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-intercelestial.com###penci-post-entry-inner > center::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-intercelestial.com###penci-post-entry-inner > center::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
-intercelestial.com##.penci-header-wrap > center:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com###penci-post-entry-inner > center:has(> *):style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com###penci-post-entry-inner > center:has(> *)::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com###penci-post-entry-inner > center:has(> *)::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com##.penci-header-wrap > center:has(> *):style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
 intercelestial.com##.alignleft.wp-caption:has(.myButton):style(display: block !important;)
 intercelestial.com###soledad_wrapper > :is(.penci-home-popular-posts, .container.penci_sidebar)
-intercelestial.com###penci-post-entry-inner > *:not(center)
-intercelestial.com###xxc > div:has(a)
+intercelestial.com###penci-post-entry-inner > :not(center, [style*="opacity"])
+intercelestial.com###xxc > div:has(a > *)
 intercelestial.com###main > .theiaStickySidebar > .post > .container-single
+intercelestial.com##.penci-header-wrap:has(> center) ~ .penci-single-wrapper :is(#sidebar, .post-related, .post-comments, .post-pagination, .post-tags, .tags-share-box, .penci-breadcrumb)
+intercelestial.com##:is(center, center > :is(h4, form)) > [style]:not(form, .icx9, :has(.myButton, input))
+pahe.plus##:is(#link-view, .box-main) > [style]:not(p, :has(.btn, input))
 *$popup,domain=intercelestial.com|pahe.plus
 pahe.plus##^meta[name]
 pahe.plus##^template
@@ -662,3 +677,30 @@ rocketnews24.com,soranews24.com,youpouch.com##div[id$="content"] img.lazy:style(
 rocketnews24.com,soranews24.com,youpouch.com##div[id^="post-"]:remove-class(hidden_share)
 ! https://github.com/uBlockOrigin/uAssets/issues/36066
 /^https:\/\/[0-9a-z]{6,12}\.(?:com|de|in)(?:\/[a-z]{2,10}){1,3}(?:\?id=\d+)?$/$script,xhr,3p,match-case,from=~edu|~gov,to=com|de|in,ipaddress=/^64\.120\.116\.15[34]$/,badfilter
+! https://github.com/AdguardTeam/AdguardFilters/issues/249482
+*$3p,domain=matomeantena.com|nullpoantenna.com
+||matomeantena.com^$image,media,xhr
+||nullpoantenna.com^$image,media,xhr
+@@||matomeantena.com/api/antenna/updates|$xhr,1p
+@@||matomeantena.com/apple-touch-icon.png|$image,1p
+@@||matomeantena.com/assets/matomeantena/img/parts/*.png|$image,1p
+@@||matomeantena.com/caches/img/capture/*.jpg?v=$image,1p
+@@||matomeantena.com/caches/img/favicon/*.png|$image,1p
+@@||matomeantena.com/caches/img/p/matomeantena/*/*.gif|$image,1p
+@@||matomeantena.com/favicon.png|$image,1p
+@@||matomeantena.com/favicon.ico|$image,1p
+@@||nullpoantenna.com/api/antenna/updates|$xhr,1p
+@@||nullpoantenna.com/apple-touch-icon.png|$image,1p
+@@||nullpoantenna.com/assets/nullpoantenna/img/parts/*.png|$image,1p
+@@||nullpoantenna.com/caches/img/capture/*.jpg?v=$image,1p
+@@||nullpoantenna.com/caches/img/favicon/*.png|$image,1p
+@@||nullpoantenna.com/caches/img/p/nullpoantenna/*/*.gif|$image,1p
+@@||nullpoantenna.com/favicon.ico|$image,1p
+@@||nullpoantenna.com/favicon.png|$image,1p
+@@||go.septaent.com/favicon.ico?$xhr,domain=matomeantena.com|nullpoantenna.com
+matomeantena.com,nullpoantenna.com##+js(aeld, , offsetHeight)
+matomeantena.com,nullpoantenna.com##+js(no-fetch-if, mode%3Ano-cors)
+matomeantena.com,nullpoantenna.com##footer, h2, header, nav, #about-area, #bottom-navi-area, #top-navi-area, .list-box, .list-group-item, .panel-heading, .read-more, .ttl, .article-row:others()
+matomeantena.com,nullpoantenna.com##.list-group-item[id]
+! https://github.com/uBlockOrigin/uAssets/issues/20792
+twitter.com,x.com,~platform.twitter.com##+js(json-prune, data.threaded_conversation_with_injections_v2.instructions.%5B%5D.entries.%5B-%5D.content.items.%5B%5D.item.itemContent.promotedMetadata%20%5B%5D.result.value.data.threaded_conversation_with_injections_v2.instructions.%5B%5D.entries.%5B-%5D.content.items.%5B%5D.item.itemContent.promotedMetadata)
